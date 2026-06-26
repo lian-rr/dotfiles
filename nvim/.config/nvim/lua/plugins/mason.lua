@@ -40,7 +40,7 @@ return {
 					"clangd",
 					"zls",
 					"buf_ls",
-					"ts_ls",
+					-- "ts_ls",
 					"tailwindcss",
 				},
 			})

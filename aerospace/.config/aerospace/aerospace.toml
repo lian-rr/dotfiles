@@ -194,7 +194,7 @@ ctrl-alt-m = 'fullscreen'
 alt-shift-semicolon = 'mode service'
 
 # App launcher
-ctrl-cmd-shift-a = 'exec-and-forget open -a /Applications/Arc.app'
+ctrl-cmd-shift-a = 'exec-and-forget open -a /Applications/Zen.app'
 ctrl-cmd-shift-t = 'exec-and-forget open -a /Applications/Ghostty.app'
 ctrl-cmd-shift-s = 'exec-and-forget open -a /Applications/Safari.app'
 

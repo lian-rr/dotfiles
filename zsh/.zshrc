@@ -68,7 +68,7 @@ zinit ice wait'3' lucid
 zinit snippet OMZP::kubectx
 
 # Atuin history
-zinit ice wait'0a' lucid atload'eval "$(atuin init zsh)"'
+zinit ice wait'0a' lucid atload'(( $+commands[atuin] )) && eval "$(atuin init zsh)"'
 zinit light zdharma-continuum/null
 
 # Direnv - deferred
@@ -152,6 +152,15 @@ function load_expansions() {
 if [ -f ~/.config/zsh/.local ]; then
     source ~/.config/zsh/.local 
 fi
+
+# -------------------------------------------
+# 1. Edit Command Buffer
+# -------------------------------------------
+# Open the current command in your $EDITOR (e.g., neovim)
+# Press Ctrl+X followed by Ctrl+E to trigger
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
 
 # ------ Aliases --------
 alias v="nvim"

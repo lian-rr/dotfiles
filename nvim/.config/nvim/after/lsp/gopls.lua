@@ -23,6 +23,7 @@ return {
 				parameterNames = true,
 				-- rangeVariableTypes = true,
 			},
+			buildFlags = { "-tags=integration" },
 		},
 	},
 }

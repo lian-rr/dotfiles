@@ -13,11 +13,8 @@ $git_status\
 $c\
 $rust\
 $golang\
-$nodejs\
 $java\
-$python\
 [](fg:teal bg:blue)\
-$docker_context\
 [](fg:blue bg:purple)\
 [ ](fg:purple)\
 $line_break$character"""

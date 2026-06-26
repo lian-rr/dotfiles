@@ -1,35 +1,42 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
 		lazy = false,
 		build = ":TSUpdate",
 		config = function()
-			require("nvim-treesitter").setup({
-				ensure_installed = {
-					"c",
-					"cpp",
-					"lua",
-					"go",
-					"sql",
-					"tsx",
-					"javascript",
-					"typescript",
-					"zig",
-					"templ",
-				},
-				auto_install = true,
-				highlight = {
-					enable = true,
-					use_languagetree = true,
-				},
-				indent = { enable = true },
+			require("nvim-treesitter").setup()
+
+			-- On the `main` branch, parsers are installed explicitly (not via
+			-- an `ensure_installed` option in setup()).
+			require("nvim-treesitter").install({
+				"c",
+				"cpp",
+				"lua",
+				"go",
+				"gomod",
+				"gosum",
+				"gowork",
+				"sql",
+				"tsx",
+				"javascript",
+				"typescript",
+				"zig",
+				"templ",
+				"json",
+				"comment",
 			})
-		end,
-		init = function()
-			-- Auto-start treesitter on file open
-			vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
-				callback = function()
-					vim.treesitter.start()
+
+			-- On the `main` branch, highlighting/indent are not enabled by an
+			-- option either: start treesitter per-buffer on FileType.
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("UserTreesitter", {}),
+				callback = function(args)
+					-- pcall so filetypes without an installed parser are skipped
+					-- silently instead of throwing.
+					if pcall(vim.treesitter.start, args.buf) then
+						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					end
 				end,
 			})
 		end,

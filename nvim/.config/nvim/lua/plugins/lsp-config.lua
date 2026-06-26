@@ -14,14 +14,19 @@ return {
 			"lua_ls", -- Lua
 			"gopls", -- Go
 			"clangd", -- C/C++
-			"ts_ls", -- JS/TS
+			-- "ts_ls", -- JS/TS
 			"tailwindcss", -- Tailwind
 			"jsonls", --JSON
 			-- "zls", -- Zig
 			-- "nil_ls", --Nix
-			"pyright", --Python
+			"pylsp", --Python
 			"terraformls", --Terraform
 			"templ",
+			"ruff", --Python lint
+			"nginx_language_server",
+			"regols",
+			"vtsls", -- Vue.js
+			"vue_ls", -- Vue.js
 		}
 
 		for _, server in ipairs(servers) do
