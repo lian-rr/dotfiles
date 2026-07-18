@@ -170,6 +170,12 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 
+# -------------------------------------------
+# Magic Space - Expand History
+# -------------------------------------------
+# Expands history expressions like !! or !$ when you press space
+bindkey ' ' magic-space
+
 # ------ Aliases --------
 alias v="nvim"
 alias zshconfig="v ~/.zshrc"
