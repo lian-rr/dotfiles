@@ -67,9 +67,12 @@ zinit snippet OMZP::kubectl
 zinit ice wait'3' lucid
 zinit snippet OMZP::kubectx
 
-# Atuin history
-zinit ice wait'0a' lucid atload'(( $+commands[atuin] )) && eval "$(atuin init zsh)"'
-zinit light zdharma-continuum/null
+#Atuin 
+. "$HOME/.atuin/bin/env"
+zinit ice wait'0a' lucid as"command" from"gh-r" bpick"atuin-*.tar.gz" mv"atuin*/atuin -> atuin" \
+    atclone"./atuin init zsh > init.zsh" \
+    atpull"%atclone" src"init.zsh"
+zinit light atuinsh/atuin
 
 # Direnv - deferred
 zinit ice wait'0b' lucid atload'eval "$(direnv hook zsh)"'
@@ -140,17 +143,22 @@ if type "bat" > /dev/null; then
     alias cat="bat"
 fi
 
+# ----- Load functions -------
+if [ -f ~/.config/zsh/.functions ]; then
+    source ~/.config/zsh/.functions.sh
+fi
+
 # ----- Abbr Expansion -------
 ABBR_SET_EXPANSION_CURSOR=1
 function load_expansions() {
-    if [ -f ~/.config/zsh/.abbrs ]; then
-        source ~/.config/zsh/.abbrs 
+    if [ -f ~/.config/zsh/.abbrs.sh ]; then
+        source ~/.config/zsh/.abbrs.sh
     fi
 }
 
 # ---- Local config
-if [ -f ~/.config/zsh/.local ]; then
-    source ~/.config/zsh/.local 
+if [ -f ~/.config/zsh/.local.sh ]; then
+    source ~/.config/zsh/.local.sh
 fi
 
 # -------------------------------------------
@@ -166,6 +174,7 @@ bindkey '^X^E' edit-command-line
 alias v="nvim"
 alias zshconfig="v ~/.zshrc"
 alias zshrestart="source ~/.zshrc"
+alias flushdns="sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder"
 
 # ------ Other exports --------
 export PATH="$PATH:$(go env GOPATH)/bin"
@@ -177,3 +186,4 @@ export PATH="$PATH:$HOME/.local/bin"
 # Start starship shell 
 eval "$(starship init zsh)"
 # zprof
+

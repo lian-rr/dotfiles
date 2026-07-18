@@ -76,6 +76,10 @@ if.app-id = 'com.tinyspeck.slackmacgap'
 run = ['layout tiling', 'move-node-to-workspace 6']
 
 [[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = ['layout tiling', 'move-node-to-workspace 6']
+
+[[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
 run = ['layout tiling', 'move-node-to-workspace T']
 
@@ -194,7 +198,7 @@ ctrl-alt-m = 'fullscreen'
 alt-shift-semicolon = 'mode service'
 
 # App launcher
-ctrl-cmd-shift-a = 'exec-and-forget open -a /Applications/Zen.app'
+ctrl-cmd-shift-w = 'exec-and-forget open -a /Applications/Zen.app'
 ctrl-cmd-shift-t = 'exec-and-forget open -a /Applications/Ghostty.app'
 ctrl-cmd-shift-s = 'exec-and-forget open -a /Applications/Safari.app'
 

@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 # ============================================
 # Function to cache and load shell completions
 # example usage: cache_completion "kubectl" "kubectl completion zsh" "2"
@@ -23,6 +25,3 @@ function cache_completion() {
     zinit snippet "$cache_file"
 }
 
-
-# -- aliases
-alias idfconf=". /Users/lianrodriguez/Documents/Projects/others/esp-idf/export.sh"
