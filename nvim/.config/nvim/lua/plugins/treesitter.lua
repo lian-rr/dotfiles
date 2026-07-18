@@ -25,6 +25,7 @@ return {
 				"templ",
 				"json",
 				"comment",
+				"vue",
 			})
 
 			-- On the `main` branch, highlighting/indent are not enabled by an
@@ -39,6 +40,24 @@ return {
 					end
 				end,
 			})
+		end,
+	},
+	{
+		"JoosepAlviste/nvim-ts-context-commentstring",
+		lazy = false,
+		config = function()
+			vim.g.skip_ts_context_commentstring_module = true
+			require("ts_context_commentstring").setup({
+				enable_autocmd = false,
+			})
+			local get_option = vim.filetype.get_option
+			vim.filetype.get_option = function(filetype, option)
+				if option ~= "commentstring" then
+					return get_option(filetype, option)
+				end
+				return require("ts_context_commentstring.internal").calculate_commentstring()
+					or get_option(filetype, option)
+			end
 		end,
 	},
 }
