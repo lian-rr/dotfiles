@@ -28,6 +28,9 @@ return {
 			c = { "clang_format" },
 			cpp = { "clang_format" },
 
+			-- Odin
+			odin = { "odinfmt" },
+
 			-- JS/TS and friends
 			javascript = { "prettierd", "prettier", stop_after_first = true },
 			typescript = { "prettierd", "prettier", stop_after_first = true },
@@ -62,6 +65,7 @@ return {
 			return {
 				timeout_ms = 500,
 				lsp_format = prettier_fts[ft] and "never" or "fallback",
+				undojoin = true,
 			}
 		end,
 		-- Customize formatters

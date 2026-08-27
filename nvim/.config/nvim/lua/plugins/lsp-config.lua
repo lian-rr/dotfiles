@@ -27,6 +27,7 @@ return {
 			"regols",
 			"vtsls", -- Vue.js
 			"vue_ls", -- Vue.js
+			"ols",
 		}
 
 		for _, server in ipairs(servers) do

@@ -42,6 +42,7 @@ return {
 					"buf_ls",
 					-- "ts_ls",
 					"tailwindcss",
+					"ols",
 				},
 			})
 
