@@ -26,6 +26,7 @@ return {
 				"json",
 				"comment",
 				"vue",
+				"odin",
 			})
 
 			-- On the `main` branch, highlighting/indent are not enabled by an
