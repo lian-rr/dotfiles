@@ -189,6 +189,8 @@ export PATH="$PATH:$HOME/.local/bin"
 
 . "$HOME/.clio/bin/env"
 
+export EDITOR="nvim"
+
 # Start starship shell 
 eval "$(starship init zsh)"
 # zprof
