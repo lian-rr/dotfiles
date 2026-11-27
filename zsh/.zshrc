@@ -67,12 +67,9 @@ zinit snippet OMZP::kubectl
 zinit ice wait'3' lucid
 zinit snippet OMZP::kubectx
 
-#Atuin 
-. "$HOME/.atuin/bin/env"
-zinit ice wait'0a' lucid as"command" from"gh-r" bpick"atuin-*.tar.gz" mv"atuin*/atuin -> atuin" \
-    atclone"./atuin init zsh > init.zsh" \
-    atpull"%atclone" src"init.zsh"
-zinit light atuinsh/atuin
+#Atuin - use the system-installed atuin so the shell hook always matches the binary
+zinit ice wait'0a' lucid atload'eval "$(atuin init zsh)"'
+zinit light zdharma-continuum/null
 
 # Direnv - deferred
 zinit ice wait'0b' lucid atload'eval "$(direnv hook zsh)"'
