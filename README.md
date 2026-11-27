@@ -26,4 +26,5 @@ stow starship
 stow bat
 stow ghostty
 stow aerospace
+stow rex
 ```
