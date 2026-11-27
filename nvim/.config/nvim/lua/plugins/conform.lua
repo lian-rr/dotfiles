@@ -73,6 +73,11 @@ return {
 			shfmt = {
 				append_args = { "-i", "2" },
 			},
+			odinfmt = {
+				command = "odinfmt",
+				args = { "-stdin" },
+				stdin = true,
+			},
 		},
 	},
 	init = function()

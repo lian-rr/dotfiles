@@ -25,10 +25,14 @@ return {
 			"ruff", --Python lint
 			"nginx_language_server",
 			"regols",
+			"ols", -- Odin
 			"vtsls", -- Vue.js
 			"vue_ls", -- Vue.js
-			"ols",
 		}
+
+		-- vim.lsp.config["ols"] = {
+		--
+		-- }
 
 		for _, server in ipairs(servers) do
 			vim.lsp.enable(server)
