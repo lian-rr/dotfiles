@@ -1,0 +1,7 @@
+# zsh
+zsh/.config/zsh/.functions.sh
+zsh/.config/zsh/.local.sh
+zsh/.config/zsh/.abbrs.sh
+
+# rex
+rex/.config/rex/plugins/rex-sessionizer.lua
